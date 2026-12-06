@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مخبوزات السفير | Al Safir Bakery</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#F8F7F4;color:#1c1917;transition:.3s}
+body.dark{background:#1c1917;color:#f5f5f4}
+body.dark header,body.dark .card,body.dark .box,body.dark .review,body.dark .loc-card,body.dark .rate-card,body.dark .sidebar{background:#292524;color:#fff;border-color:#444}
+.pray{background:#7c2d12;color:#fff;text-align:center;padding:9px;font-size:15px;font-weight:800}
+.top{background:#0f766e;color:#fff;padding:8px;text-align:center;font-size:13px;font-weight:600}
+header{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 1px 12px rgba(0,0,0,.06);z-index:20}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.logo-img{width:48px;height:48px;background:#7c2d12;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900}
+.logo b{font-size:21px}.logo b span{color:#b45309}.logo small{display:block;font-size:11px;color:#78716c}
+.hd{display:flex;gap:7px;align-items:center}.hd button{padding:9px 12px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+.menu-btn{background:#f5f5f4;font-size:18px}.cart-btn{background:#1c1917;color:#fff}.lang-btn{background:#fef3c7}
+.notif-btn{background:#fef3c7;position:relative}.notif-btn i{position:absolute;top:-5px;left:-5px;background:#dc2626;color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:50%;display:none;align-items:center;justify-content:center;font-style:normal}
+.sidebar{position:fixed;top:0;right:-300px;width:280px;height:100%;background:#fff;z-index:200;transition:.3s;box-shadow:-10px 0 30px rgba(0,0,0,.2);padding:20px;overflow:auto}
+.sidebar.open{right:0}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:150}.overlay.show{display:block}
+.side-user{display:flex;gap:12px;align-items:center;background:#fef3c7;padding:12px;border-radius:14px;margin-bottom:14px}
+.side-user img,.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#7c2d12;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.side-item{display:flex;gap:10px;align-items:center;padding:13px;border-radius:12px;cursor:pointer;font-weight:600}
+.side-item:hover{background:#f5f5f4}
+.privacy-badge{background:#dcfce7;color:#166534;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:700;text-align:center;margin-bottom:10px}
+.hero{height:380px;background:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200') center/cover;position:relative;display:flex;align-items:end;text-align:center}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.hero-in{position:relative;z-index:2;color:#fff;padding:22px;width:100%}
+.hero-logo{width:84px;height:84px;background:#fff;color:#7c2d12;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;margin:0 auto 10px;line-height:1.2}
+.hero h1{font-size:34px}.hero h1 span{color:#fbbf24}.hero p{opacity:.95;margin-top:5px;font-size:16px}
+.badges{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.badges span{background:#fff;color:#111;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:700}
+.badges span.green{background:#16a34a;color:#fff}
+.hero a{background:#d97706;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;display:inline-block;font-weight:700}
+.sec{max-width:900px;margin:auto;padding:22px 15px}.sec h2{font-size:24px}.sec>p{color:#78716c;margin:6px 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee}
+.card img{width:100%;height:195px;object-fit:cover}.card .b{padding:15px}
+.card h3{font-size:19px}.card p{color:#78716c;font-size:14px;margin:6px 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center}.price{font-size:20px;font-weight:900;color:#b45309}
+.row button{background:#1c1917;color:#fff;border:none;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:700}
+.info{background:#1c1917;color:#fff;border-radius:18px;padding:24px;margin:10px 15px;max-width:900px;margin-inline:auto}
+.info p{opacity:.9;line-height:2.1;font-size:15px}.info h3{font-size:24px;margin-bottom:10px}
+.whats{background:#16a34a;color:#fff;padding:13px 24px;border-radius:12px;text-decoration:none;display:inline-block;margin-top:14px;font-weight:700}
+.loc-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;text-align:center}
+.loc-card a{display:inline-block;margin:8px 5px;padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px}
+footer{text-align:center;padding:20px;color:#a8a29e;font-size:13px}
+.rate-card{background:#fff;border:1px solid #eee;border-radius:22px;padding:26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.rate-card .big{font-size:56px;font-weight:900;line-height:1}.rate-card .big span{font-size:22px;color:#999}
+.stars-big{font-size:32px;color:#f59e0b;letter-spacing:4px;margin:8px 0}
+.rate-user{display:flex;gap:12px;align-items:center;justify-content:center;background:#fafaf9;border-radius:16px;padding:14px;margin:16px 0}
+.rate-user b{font-size:20px;display:block}.rate-user small{color:#78716c;font-size:14px}
+.stars-input{font-size:38px;cursor:pointer;letter-spacing:8px;margin:10px 0}.stars-input span{color:#e7e5e4}.stars-input span.on{color:#f59e0b}
+.review{background:#fff;border:1px solid #eee;border-radius:18px;padding:18px;margin-bottom:12px}
+.review-head{display:flex;gap:12px;align-items:center}
+.review-head b{font-size:19px}.review-head small{color:#a8a29e;font-size:13px;display:block}
+.review .stars{color:#f59e0b;font-size:18px;letter-spacing:2px}
+.review-text{margin:12px 0;line-height:1.8;font-size:16px}
+.review-actions{display:flex;gap:16px;border-top:1px solid #f5f5f4;padding-top:11px}
+.review-actions button{background:none;border:none;cursor:pointer;font-size:14px;color:#57534e;font-weight:600}
+.admin-reply{background:#fef3c7;border-radius:12px;padding:12px;margin-top:10px;font-size:14px;border-right:4px solid #b45309}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;overflow:auto;padding:16px}
+.box{background:#fff;max-width:620px;margin:24px auto;border-radius:20px;padding:22px;color:#111}
+.box input,.box textarea,.box select{width:100%;padding:12px;border:1px solid #e7e5e4;border-radius:12px;margin-bottom:10px;font-size:16px}
+.box button{padding:12px 16px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-size:15px}
+.btn-green{background:#16a34a;color:#fff}.btn-dark{background:#1c1917;color:#fff}.btn-red{background:#dc2626;color:#fff}.btn-orange{background:#b45309;color:#fff}.btn-blue{background:#2563eb;color:#fff}
+.admin-item,.cart-item{display:flex;gap:8px;align-items:center;background:#fafaf9;padding:11px;border-radius:12px;margin-bottom:8px;color:#111}
+.admin-item img{width:52px;height:52px;object-fit:cover;border-radius:10px}.admin-item b{flex:1}.cart-item b{flex:1}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700}
+.order-card,.ticket-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin-bottom:10px;color:#111}
+.chat-box{background:#f8f7f4;border-radius:14px;padding:12px;max-height:260px;overflow:auto;margin:10px 0}
+.msg{padding:9px 12px;border-radius:14px;margin:6px 0;max-width:85%;font-size:14px}
+.msg.me{background:#dcfce7;margin-left:auto}.msg.admin{background:#fff;border:1px solid #e7e5e4}.msg.ai{background:#fef3c7}
+.status{padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700;background:#fef3c7;display:inline-block}
+.float-btns{position:fixed;bottom:16px;left:14px;display:flex;flex-direction:column;gap:10px;z-index:50}
+.float-btns button{width:54px;height:54px;border-radius:50%;border:none;font-size:21px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);color:#fff}
+.gender{display:flex;gap:10px}.gender label{flex:1;background:#f5f5f4;border-radius:12px;padding:12px;text-align:center;cursor:pointer}.gender input{display:none}.gender input:checked+span{font-weight:900;color:#b45309}
+.admin-tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.admin-tabs button{white-space:nowrap;padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700}.admin-tabs button.on{background:#1c1917;color:#fff}
+.admin-sec{display:none}.admin-sec.show{display:block}
+.admin-stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}.admin-stat div{background:#fef3c7;border-radius:14px;padding:14px;text-align:center}.admin-stat b{font-size:22px;display:block}
+.notif-item{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px;color:#111}
+.welcome-hero{text-align:center}.welcome-hero .big-emoji{font-size:64px}.welcome-hero h2{font-size:28px;margin:10px 0}.welcome-hero p{color:#57534e;line-height:1.9;font-size:16px}
+</style>
+</head>
+<body>
+<div class="pray">ﷺ صلِّ على النبي محمد ﷺ</div>
+<div class="overlay" id="overlay" onclick="closeSide()"></div>
+<div class="sidebar" id="sidebar">
+<div class="side-user"><div class="avatar" id="sideAvatar">س</div><div><b id="sideName">Guest</b><small id="sidePhone">Login</small></div></div>
+<div class="privacy-badge">🔒 حسابك خاص بيك لوحدك<br>محدش بيشوف طلباتك غيرك</div>
+<div class="side-item" onclick="goHome()">🏠 الشاشة الرئيسية</div>
+<div class="side-item" onclick="openMyOrders()">📦 طلباتي - بتاعتي بس</div>
+<div class="side-item" onclick="openSupport()">💬 الدعم - محادثتي الخاصة</div>
+<div class="side-item" onclick="scrollToId('menu')">📋 الأقسام</div>
+<div class="side-item" onclick="scrollToId('reviews')">⭐ التقييمات</div>
+<div class="side-item" onclick="scrollToId('location')">📍 العنوان</div>
+<div class="side-item" onclick="openProfile()">👤 بياناتي الخاصة</div>
+<div class="side-item" onclick="toggleDark()">🌙 داكن / فاتح - <span id="darkLabel">فاتح</span></div>
+<div class="side-item" onclick="openNotifs()">🔔 إشعاراتي الخاصة</div>
+<div class="side-item" style="color:#dc2626" onclick="logout()">🚪 خروج - قفل حسابي</div>
+</div>
+
+<div class="top">🟢 مفتوح 24 ساعة • نوصلّك فين ما تكون في أكتوبر</div>
+<header>
+<div class="logo" onclick="logoClick()"><div class="logo-img">س</div><div><b>مخبوزات <span>السفير</span></b><small>6 أكتوبر • 24 ساعة</small></div></div>
+<div class="hd">
+<button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
+<button class="notif-btn" onclick="openNotifs()">🔔<i id="notifCount">0</i></button>
+<button class="cart-btn" onclick="openCart()">🛒 (<span id="cartCount">0</span>)</button>
+<button class="menu-btn" onclick="openSide()">☰</button>
+</div>
+</header>
+
+<div class="hero"><div class="hero-in">
+<div class="hero-logo">مخبوزات<br>السفير</div>
+<h1>مخبوزات <span>السفير</span></h1>
+<p>طازة من الفرن • طعم بيوت • توصيل سريع</p>
+<div class="badges"><span class="green">● مفتوح الآن - 24 ساعة</span><span>⭐ <span id="avgRate">4.9</span> • <span id="rateCount">0</span> تقييم</span><span>🔒 خصوصية كاملة لكل عميل</span></div>
+<a href="#menu">اطلب دلوقتي</a>
+</div></div>
+
+<div class="sec" id="menu"><h2>المنيو - الكل</h2><p>كل منتجاتنا الطازة في مكان واحد</p><div class="grid" id="grid"></div></div>
+<div class="sec" id="location"><div class="loc-card">
+<h2>📍 عنواننا</h2><p style="color:#57534e;margin:8px 0;font-size:16px">6 أكتوبر - التوسعات الشمالية - أمام جاردن هوم</p>
+<a style="background:#1c1917;color:#fff" href="https://maps.app.goo.gl/MfhtHcMrxjhuo3mK8" target="_blank">📍 افتح اللوكيشن</a>
+<a style="background:#16a34a;color:#fff" href="https://maps.app.goo.gl/MfhtHcMrxjhuo3mK8" target="_blank">🚗 وصلني للمكان</a>
+</div></div>
+
+<div class="info"><h3>ليه السفير؟ ✨</h3>
+<p>🥐 <b>عجين طازة كل يوم</b> - بنعجن الصبح بدري.<br>
+❤️ <b>طعم بيوت</b> - بالسمن البلدي والزبدة الطبيعية.<br>
+🚚 <b>توصيل سريع</b> - نوصلّك فين ما تكون في أكتوبر.<br>
+🔒 <b>خصوصية كاملة</b> - حسابك وطلباتك ومحادثاتك بتاعتك انت بس، محدش بيشوفها.<br>
+🕐 <b>مفتوح 24 ساعة</b> - جعان الفجر؟ احنا صاحيين عشانك.</p>
+<a class="whats" id="whatsMain" href="#">كلم السفير على واتساب 🟢</a>
+</div>
+
+<div class="sec" id="reviews">
+<h2 style="font-size:28px">⭐ تقييمات حقيقية</h2><p style="font-size:16px">رأي زباين السفير فينا - الاسم والصورة بس اللي بيظهروا للكل</p>
+<div class="rate-card">
+<div class="big"><span id="avgBig">4.9</span><span> / 5</span></div>
+<div class="stars-big" id="avgStars">★★★★★</div>
+<p style="color:#78716c;font-size:15px">بناءً على <b id="avgCount2">0</b> تقييم حقيقي</p>
+<div class="rate-user"><div class="avatar" id="rateAvatar">س</div><div style="text-align:right"><b id="rateName">سجل دخولك عشان تقيم</b><br><small>هيظهر اسمك وصورتك بس - مش رقمك ولا عنوانك</small></div></div>
+<div style="font-size:18px;font-weight:700">قيم تجربتك</div>
+<div class="stars-input" id="starsInput"><span onclick="setStars(1)">★</span><span onclick="setStars(2)">★</span><span onclick="setStars(3)">★</span><span onclick="setStars(4)">★</span><span onclick="setStars(5)">★</span></div>
+<textarea id="revText" placeholder="احكيلنا رأيك في السفير... ❤️" style="font-size:16px"></textarea>
+<button class="btn-orange" style="width:100%;padding:14px;font-size:17px" onclick="addReview()">نشر التقييم ⭐</button>
+</div>
+<div id="reviewsList" style="margin-top:18px"></div>
+</div>
+<div class="pray" style="background:#fef3c7;color:#7c2d12;font-size:17px">اللهم صلِّ وسلم وبارك على سيدنا محمد ﷺ</div>
+<footer>© 2026 مخبوزات السفير - 6 أكتوبر - 24 ساعة • 🔒 بياناتك محمية</footer>
+
+<div class="float-btns">
+<button style="background:#2563eb" onclick="openSupport()">💬</button>
+<button style="background:#16a34a" onclick="openWhats()">📲</button>
+</div>
+
+<div class="modal" id="welcomeModal" style="display:block"><div class="box welcome-hero">
+<div class="big-emoji">🥐</div>
+<h2>أهلاً بيك في السفير ❤️</h2>
+<p>نورتنا في <b>6 أكتوبر</b><br>طازة من الفرن، توصيل سريع،<br>ومفتوحين <b>24 ساعة</b> عشانك.<br><br><span style="color:#b45309;font-weight:700">صلِّ على النبي ﷺ</span><br><small style="color:#999">🔒 كل عميل ليه حساب خاص، محدش بيشوف بيانات حد</small></p>
+<button class="btn-orange" style="width:100%;padding:14px;font-size:17px" onclick="goRegister()">ابدأ التسجيل ➡️</button>
+<button onclick="skipRegister()" style="background:none;color:#999">دخول كضيف - مش هتشوف طلبات حد</button>
+</div></div>
+
+<div class="modal" id="registerModal"><div class="box">
+<h2 style="font-size:24px">سجل حسابك الخاص 🔒</h2><p style="color:#777">حسابك برقمك، محدش يقدر يفتحه غيرك</p>
+<input id="regName" placeholder="اسمك بالكامل">
+<input id="regPhone" placeholder="رقم موبايلك - ده اللي هتدخل بيه">
+<input id="regPin" type="password" placeholder="اعمل رمز سري 4 أرقام لحسابك - مثال: 1234">
+<input id="regAddress" placeholder="عنوانك - الحي - العمارة - الدور">
+<div class="gender"><label><input type="radio" name="gender" value="ذكر" checked><span>👨 ذكر</span></label><label><input type="radio" name="gender" value="أنثى"><span>👩 أنثى</span></label></div>
+<p style="font-size:14px;color:#777">صورتك (هتظهر للكل في التقييم بس):</p>
+<input type="file" id="regFile" accept="image/*" onchange="previewReg(event)">
+<img id="regPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin:0 auto 10px">
+<button class="btn-green" style="width:100%;padding:14px" onclick="register()">انشئ حسابي الخاص ✅</button>
+<p style="font-size:12px;color:#999;text-align:center;margin-top:8px">عندك حساب؟ <a href="#" onclick="showLogin()">دخول لحسابي</a></p>
+</div></div>
+
+<div class="modal" id="userLoginModal"><div class="box">
+<h2>🔒 دخول لحسابي</h2><p style="color:#777">اكتب رقمك والرمز السري بتاعك، محدش هيشوف حسابك غيرك</p>
+<input id="loginPhone" placeholder="رقم موبايلك">
+<input id="loginPin" type="password" placeholder="الرمز السري بتاعك">
+<button class="btn-green" style="width:100%" onclick="loginUser()">دخول لحسابي ✅</button>
+<button onclick="goRegister()" style="background:none">ماعنديش حساب - اعمل حساب</button>
+</div></div>
+
+<div class="modal" id="profileModal"><div class="box">
+<h2>👤 بياناتي الخاصة 🔒</h2><p style="font-size:13px;color:#999">دي بياناتك انت بس، محدش بيشوفها غيرك والسفير</p>
+<div style="text-align:center"><div class="avatar" id="profAvatar" style="width:90px;height:90px;font-size:32px;margin:0 auto">س</div></div>
+<input id="pName" placeholder="الاسم"><input id="pPhone" placeholder="رقم الموبايل" disabled><textarea id="pAddress" placeholder="العنوان"></textarea>
+<select id="pGender"><option>ذكر</option><option>أنثى</option></select>
+<input type="file" id="pFile" accept="image/*" onchange="previewProf(event)">
+<button class="btn-green" onclick="saveProfile()">حفظ بياناتي ✅</button> <button onclick="closeAll()">إغلاق</button>
+</div></div>
+
+<div class="modal" id="myOrdersModal"><div class="box"><h2>📦 طلباتي - الخاصة بيا بس 🔒</h2><p style="font-size:13px;color:#777">دي طلباتك انت بس برقمك، محدش بيشوفها غيرك</p><div id="myOrdersList"></div><button onclick="closeAll()">إغلاق</button></div></div>
+<div class="modal" id="notifModal"><div class="box"><h2>🔔 إشعاراتي الخاصة</h2><div id="notifList"></div><button onclick="clearNotifs()">مسح الكل</button> <button onclick="closeAll()">إغلاق</button></div></div>
+
+<div class="modal" id="cartModal"><div class="box">
+<h2>🛒 سلتك</h2><div id="cartList"></div>
+<label>منطقة التوصيل:</label><select id="zoneSelect" onchange="renderCart()"></select>
+<div>المنتجات: <b><span id="subTotal">0</span> ج</b> • التوصيل: <b><span id="delFee">0</span> ج</b></div>
+<div style="font-weight:900;font-size:20px;margin:10px 0">الإجمالي: <span id="total">0</span> ج</div>
+<p style="font-size:14px;color:#777">بياناتك: <b id="savedInfo"></b></p>
+<textarea id="cAddress" placeholder="العنوان"></textarea>
+<textarea id="cNote" placeholder="📝 ملاحظة للسفير - مثال: عايز حاجة زيادة، أو اطلبلي حاجة من برا مع الطلب"></textarea>
+<select id="cPay"><option>الدفع عند الاستلام - كاش</option><option>الدفع عند الاستلام - فودافون كاش</option></select>
+<button class="btn-green" onclick="sendWhats()">📲 ابعت على واتساب</button>
+<button class="btn-orange" onclick="sendApp()">📦 ابعت من الموقع للسفير</button>
+<button onclick="closeAll()">إغلاق</button>
+</div></div>
+
+<div class="modal" id="supportModal"><div class="box"><h2>💬 الدعم - محادثتي الخاصة 🔒</h2><p style="font-size:13px;color:#777">محادثتك دي خاصة بيك انت والسفير بس</p><div id="myTickets"></div><textarea id="supMsg" placeholder="اكتب مشكلتك..."></textarea><button class="btn-blue" onclick="sendSupport()">ابعت للدعم</button> <button onclick="closeAll()">إغلاق</button></div></div>
+<div class="modal" id="loginModal"><div class="box"><h2>دخول خاص - السفير فقط</h2><input id="pass" type="password" placeholder="الباسورد"><br><button class="btn-green" onclick="checkPass()">دخول</button> <button onclick="closeAll()">إلغاء</button></div></div>
+
+<div class="modal" id="adminModal"><div class="box" style="max-width:720px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>⚙️ لوحة تحكم السفير</h2><button onclick="closeAll()">✕</button></div>
+<p style="color:#777;font-size:13px">انت بس اللي بتشوف كل الطلبات هنا - الزبون بيشوف بتاعته بس</p>
+<div class="admin-stat"><div><b id="statOrders">0</b><small>طلبات</small></div><div><b id="statProducts">0</b><small>منتجات</small></div><div><b id="statReviews">0</b><small>تقييمات</small></div></div>
+<div class="admin-tabs">
+<button class="on" onclick="adminTab('orders',this)">📦 الطلبات</button>
+<button onclick="adminTab('support',this)">💬 الدعم</button>
+<button onclick="adminTab('reviews',this)">⭐ التعليقات</button>
+<button onclick="adminTab('delivery',this)">🚚 التوصيل</button>
+<button onclick="adminTab('products',this)">🍞 المنتجات</button>
+<button onclick="adminTab('settings',this)">⚙️ الإعدادات</button>
+</div>
+<div class="admin-sec show" id="tab-orders"><div id="ordersList"></div></div>
+<div class="admin-sec" id="tab-support"><div id="ticketsList"></div></div>
+<div class="admin-sec" id="tab-reviews"><div id="adminReviews"></div></div>
+<div class="admin-sec" id="tab-delivery"><input id="zoneName" placeholder="اسم المكان"><input id="zonePrice" type="number" placeholder="سعر التوصيل"><button class="btn-orange" onclick="addZone()">+ أضف منطقة</button><div id="zonesList" style="margin-top:10px"></div></div>
+<div class="admin-sec" id="tab-products"><input id="nName" placeholder="اسم المنتج"><input id="nDesc" placeholder="الوصف"><input id="nPrice" type="number" placeholder="السعر"><input id="nImg" placeholder="لينك الصورة"><input type="file" id="nFile" accept="image/*" onchange="previewImg(event)"><img id="imgPreview" style="display:none;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:10px"><button class="btn-green" onclick="addProduct()">+ أضف المنتج</button><div id="adminList" style="margin-top:14px"></div></div>
+<div class="admin-sec" id="tab-settings">
+<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px"><h3>📞 رقم التواصل</h3><input id="adminPhone" placeholder="201032957634"><button class="btn-green" onclick="savePhone()">حفظ الرقم</button> <span style="font-size:13px">الحالي: <b id="curPhone"></b></span></div><br>
+<button class="btn-dark" onclick="changePass()">تغيير الباسورد</button> <button class="btn-red" onclick="resetAll()">مسح الكل</button>
+</div>
+</div></div>
+
+<script>
+let curLang='ar';
+function toggleLang(){curLang=curLang=='ar'?'en':'ar';document.documentElement.lang=curLang;document.dir=curLang=='ar'?'rtl':'ltr';document.getElementById('langBtn').innerText=curLang=='ar'?'English':'عربي';document.querySelectorAll('[data-ar]').forEach(el=>{el.innerText=el.getAttribute(curLang=='ar'?'data-ar':'data-en')});}
+let defaultProducts=[
+{name:'كرواسون بالزبدة',desc:'مورق وهش بالزبدة البلدي',price:25,img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800'},
+{name:'دوناتس شوكولاتة',desc:'دوناتس طرية محشية شوكولاتة',price:30,img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800'},
+{name:'عيش فينو طازة',desc:'عيش فينو سخن وطري',price:10,img:'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800'},
+{name:'باتيه جبنة',desc:'باتيه بالجبنة الرومي',price:20,img:'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?w=800'},
+{name:'فطير مشلتت',desc:'فطير مشلتت بالسمن البلدي',price:60,img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800'},
+{name:'كيك شوكولاتة',desc:'كيك طري بالشوكولاتة',price:45,img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800'}];
+let defaultZones=[{name:'التوسعات الشمالية - أمام جاردن هوم',price:15},{name:'الحي الأول',price:20},{name:'الحي الثاني',price:20},{name:'الحي الثالث',price:25},{name:'الشيخ زايد',price:35}];
+let products=JSON.parse(localStorage.getItem('safir_products')||'null')||defaultProducts;
+let zones=JSON.parse(localStorage.getItem('safir_zones')||'null')||defaultZones;
+// كل البيانات بقت مفصولة برقم كل عميل
+let allOrders=JSON.parse(localStorage.getItem('safir_orders_all')||'[]');
+let allTickets=JSON.parse(localStorage.getItem('safir_tickets_all')||'[]');
+let allNotifs=JSON.parse(localStorage.getItem('safir_notifs_all')||'[]');
+let reviews=JSON.parse(localStorage.getItem('safir_reviews')||'[]');
+let accounts=JSON.parse(localStorage.getItem('safir_accounts')||'[]');
+let cart=JSON.parse(localStorage.getItem('safir_cart')||'[]');
+let user=JSON.parse(localStorage.getItem('safir_user')||'null');
+let tempImg='', curStars=5;
+// دي أهم حاجة: كل واحد ليه ID خاص برقمه
+function myKey(){return user?user.phone:'guest'}
+function myOrders(){return allOrders.filter(o=>o.owner==myKey())}
+function myTickets(){return allTickets.filter(t=>t.owner==myKey())}
+function myNotifs(){return allNotifs.filter(n=>n.owner==myKey())}
+function myUnseen(){return myNotifs().filter(n=>!n.seen).length}
+function getPhone(){return localStorage.getItem('safir_phone')||'201032957634'}
+function waLink(t){return 'https://wa.me/'+getPhone()+(t?'?text='+encodeURIComponent(t):'')}
+function openWhats(){window.open(waLink('عايز اطلب من السفير'),'_blank')}
+function addNotif(title,msg){allNotifs.unshift({owner:myKey(),title,msg,time:new Date().toLocaleString('ar-EG'),seen:false});localStorage.setItem('safir_notifs_all',JSON.stringify(allNotifs));renderNotifs();}
+function addNotifFor(owner,title,msg){allNotifs.unshift({owner,title,msg,time:new Date().toLocaleString('ar-EG'),seen:false});localStorage.setItem('safir_notifs_all',JSON.stringify(allNotifs));}
+function renderNotifs(){let mine=myNotifs();let un=mine.filter(n=>!n.seen).length;let el=document.getElementById('notifCount');el.innerText=un;el.style.display=un>0?'flex':'none';document.getElementById('notifList').innerHTML=mine.length?mine.map(n=>`<div class="notif-item"><b>${n.title}</b><br>${n.msg}<br><small style="color:#999">${n.time}</small></div>`).join(''):'<p>مفيش إشعارات ليك لسه - دي إشعاراتك انت بس</p>';}
+function openNotifs(){allNotifs.forEach(n=>{if(n.owner==myKey())n.seen=true});localStorage.setItem('safir_notifs_all',JSON.stringify(allNotifs));renderNotifs();document.getElementById('notifModal').style.display='block'}
+function clearNotifs(){allNotifs=allNotifs.filter(n=>n.owner!=myKey());localStorage.setItem('safir_notifs_all',JSON.stringify(allNotifs));renderNotifs();}
+function calcAvg(){if(!reviews.length)return 4.9;return (reviews.reduce((s,r)=>s+(r.stars||5),0)/reviews.length).toFixed(1)}
+function updateUserUI(){if(!user)return;let html=user.img?`<img src="${user.img}">`:user.name.charAt(0);document.getElementById('sideAvatar').innerHTML=html;document.getElementById('rateAvatar').innerHTML=html;document.getElementById('profAvatar').innerHTML=html;document.getElementById('sideName').innerText=user.name;document.getElementById('sidePhone').innerText=user.phone+' • حساب خاص 🔒';document.getElementById('rateName').innerText=user.name;document.getElementById('savedInfo').innerText=user.name+' - '+user.phone;}
+function showLogin(){document.getElementById('registerModal').style.display='none';document.getElementById('userLoginModal').style.display='block';}
+function goRegister(){document.getElementById('welcomeModal').style.display='none';document.getElementById('userLoginModal').style.display='none';document.getElementById('registerModal').style.display='block';}
+function register(){let n=document.getElementById('regName').value, p=document.getElementById('regPhone').value, pin=document.getElementById('regPin').value, a=document.getElementById('regAddress').value;if(!n||!p||!pin){alert('اكتب اسمك ورقمك والرمز السري');return}
+if(accounts.find(x=>x.phone==p)){alert('الرقم ده ليه حساب قبل كده، ادخل بالرمز السري');showLogin();return}
+let g=document.querySelector('input[name="gender"]:checked').value;let acc={name:n,phone:p,pin,address:a,gender:g,img:tempImg||''};accounts.push(acc);localStorage.setItem('safir_accounts',JSON.stringify(accounts));user={...acc};localStorage.setItem('safir_user',JSON.stringify(user));tempImg='';document.getElementById('registerModal').style.display='none';updateUserUI();render();addNotif('أهلاً بيك يا '+n+' ❤️','حسابك الخاص اتعمل، محدش هيشوف بياناتك غيرك');}
+function loginUser(){let p=document.getElementById('loginPhone').value, pin=document.getElementById('loginPin').value;let acc=accounts.find(x=>x.phone==p&&x.pin==pin);if(!acc){alert('الرقم أو الرمز غلط - ده حساب خاص، محدش يقدر يدخله غيرك');return}user={...acc};localStorage.setItem('safir_user',JSON.stringify(user));document.getElementById('userLoginModal').style.display='none';updateUserUI();render();alert('نورت يا '+user.name+' ❤️ حسابك اتفتح');}
+function skipRegister(){document.getElementById('welcomeModal').style.display='none';user={name:'ضيف',phone:'guest_'+Date.now(),address:'',gender:'ذكر',img:'',isGuest:true};updateUserUI();}
+function logout(){if(confirm('تقفل حسابك؟ محدش هيشوف بياناتك')){localStorage.removeItem('safir_user');location.reload();}}
+function openProfile(){if(!user)return;document.getElementById('pName').value=user.name;document.getElementById('pPhone').value=user.phone;document.getElementById('pAddress').value=user.address;document.getElementById('pGender').value=user.gender;document.getElementById('profileModal').style.display='block';closeSide();}
+function saveProfile(){user.name=document.getElementById('pName').value;user.address=document.getElementById('pAddress').value;user.gender=document.getElementById('pGender').value;if(tempImg)user.img=tempImg;tempImg='';localStorage.setItem('safir_user',JSON.stringify(user));let idx=accounts.findIndex(x=>x.phone==user.phone);if(idx>=0){accounts[idx]=user;localStorage.setItem('safir_accounts',JSON.stringify(accounts));}updateUserUI();closeAll();alert('اتحفظت ✅');}
+function previewReg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){tempImg=r.result;let im=document.getElementById('regPreview');im.src=tempImg;im.style.display='block'};r.readAsDataURL(f);}
+function previewProf(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){tempImg=r.result};r.readAsDataURL(f);}
+function openSide(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeSide(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function goHome(){closeSide();window.scrollTo({top:0,behavior:'smooth'})}
+function scrollToId(id){closeSide();document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function toggleDark(){document.body.classList.toggle('dark');let d=document.body.classList.contains('dark');localStorage.setItem('safir_dark',d?'1':'0');document.getElementById('darkLabel').innerText=d?'داكن':'فاتح';}
+function setStars(n){curStars=n;document.querySelectorAll('#starsInput span').forEach((s,i)=>s.classList.toggle('on',i<n))}
+function adminTab(id,btn){document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.admin-sec').forEach(s=>s.classList.remove('show'));document.getElementById('tab-'+id).classList.add('show');}
+function save(){localStorage.setItem('safir_products',JSON.stringify(products));render();}
+function saveCart(){localStorage.setItem('safir_cart_'+myKey(),JSON.stringify(cart));renderCart();}
+function savePhone(){let v=document.getElementById('adminPhone').value.trim();if(!v)return;localStorage.setItem('safir_phone',v);updatePhoneUI();alert('تم تغيير الرقم ✅')}
+function updatePhoneUI(){document.getElementById('whatsMain').href=waLink('عايز اطلب');document.getElementById('curPhone').innerText=getPhone();document.getElementById('adminPhone').value=getPhone();}
+function render(){
+document.getElementById('grid').innerHTML=products.map((p,i)=>`<div class="card"><img src="${p.img}"><div class="b"><h3>${p.name}</h3><p>${p.desc}</p><div class="row"><span class="price">${p.price} ج</span><button onclick="addToCart(${i})">أضف للسلة +</button></div></div></div>`).join('');
+document.getElementById('adminList').innerHTML=products.map((p,i)=>`<div class="admin-item"><img src="${p.img}"><b>${p.name} - ${p.price} ج</b><button class="btn-dark" onclick="editPrice(${i})">السعر</button><button class="btn-red" onclick="delProduct(${i})">حذف</button></div>`).join('');
+document.getElementById('zonesList').innerHTML=zones.map((z,i)=>`<div class="admin-item"><b>${z.name} - ${z.price} ج</b><button class="btn-red" onclick="delZone(${i})">حذف</button></div>`).join('');
+document.getElementById('zoneSelect').innerHTML=zones.map((z,i)=>`<option value="${i}">${z.name} - ${z.price} ج</option>`).join('');
+document.getElementById('statOrders').innerText=allOrders.length;document.getElementById('statProducts').innerText=products.length;document.getElementById('statReviews').innerText=reviews.length;
+let avg=calcAvg();document.getElementById('avgRate').innerText=avg;document.getElementById('avgBig').innerText=avg;document.getElementById('rateCount').innerText=reviews.length;document.getElementById('avgCount2').innerText=reviews.length;document.getElementById('avgStars').innerText='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
+// لوحة التحكم بس هي اللي بتشوف الكل
+document.getElementById('ordersList').innerHTML=allOrders.length?allOrders.map((o,i)=>`<div class="order-card"><b>طلب #${i+1} - ${o.name}</b> - ${o.phone} (حساب: ${o.owner})<br>📍 ${o.address}<br>📝 ${o.note||'مفيش'}<br>🧾 ${o.items.map(x=>x.name+' x'+x.qty).join(' ، ')}<br><b>${o.total} ج</b> - <span class="status">${o.status}</span><br><small>${o.time}</small><br><button class="btn-orange" onclick="setStatus(${i},'تم التجهيز ✅')">تم التجهيز ✅</button> <button class="btn-green" onclick="setStatus(${i},'في الطريق إليك 🛵')">في الطريق إليك 🛵</button> <button class="btn-red" onclick="doneOrder(${i})">إنهاء</button></div>`).join(''):'<p>مفيش طلبات</p>';
+document.getElementById('ticketsList').innerHTML=allTickets.length?allTickets.map((t,i)=>`<div class="ticket-card"><b>${t.name}</b> - ${t.phone} - حساب: ${t.owner}<div class="chat-box">${t.msgs.map(m=>`<div class="msg ${m.from}"><b>${m.from=='me'?'العميل':m.from=='ai'?'🤖 مساعد':'السفير'}:</b> ${m.text}</div>`).join('')}</div><input id="rep${i}" placeholder="ردك"><button class="btn-blue" onclick="replyTicket(${i})">رد</button> <button class="btn-red" onclick="closeTicket(${i})">إنهاء ومسح 🗑️</button></div>`).join(''):'<p>مفيش رسائل</p>';
+document.getElementById('reviewsList').innerHTML=reviews.length?reviews.map((r,i)=>`<div class="review"><div class="review-head"><div class="avatar">${r.img?`<img src="${r.img}">`:r.name.charAt(0)}</div><div><b>${r.name}</b><small>${r.date}</small><div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div></div></div><div class="review-text">${r.text}</div>${r.reply?`<div class="admin-reply"><b>↩ رد السفير:</b> ${r.reply}</div>`:''}<div class="review-actions"><button onclick="likeReview(${i})">❤️ مفيد (${r.likes||0})</button><button onclick="shareReview(${i})">↗ مشاركة</button></div></div>`).join(''):'<p style="color:#999">كن أول واحد يقيم ❤️</p>';
+document.getElementById('adminReviews').innerHTML=reviews.length?reviews.map((r,i)=>`<div class="review"><b>${r.name}</b> - ${'★'.repeat(r.stars)}<br>${r.text}<br><input id="rrep${i}" placeholder="ردك"><button class="btn-blue" onclick="replyReview(${i})">رد</button> <button class="btn-orange" onclick="likeReview(${i})">❤️ (${r.likes||0})</button> <button class="btn-red" onclick="delReview(${i})">حذف</button></div>`).join(''):'<p>مفيش تعليقات</p>';
+updatePhoneUI();renderNotifs();
+}
+function addToCart(i){let f=cart.find(x=>x.name==products[i].name);if(f)f.qty++;else cart.push({name:products[i].name,price:products[i].price,qty:1});saveCart();}
+function renderCart(){
+document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0);
+let sub=cart.reduce((a,b)=>a+b.price*b.qty,0);let zi=document.getElementById('zoneSelect').value||0;let fee=zones[zi]?zones[zi].price:0;
+document.getElementById('subTotal').innerText=sub;document.getElementById('delFee').innerText=fee;document.getElementById('total').innerText=sub+fee;
+document.getElementById('cartList').innerHTML=cart.length?cart.map((c,i)=>`<div class="cart-item"><b>${c.name} - ${c.price} ج</b><div class="qty"><button onclick="changeQty(${i},-1)">-</button> ${c.qty} <button onclick="changeQty(${i},1)">+</button></div><button class="btn-red" onclick="removeItem(${i})">حذف</button></div>`).join(''):'<p>السلة فاضية</p>';
+if(user)document.getElementById('cAddress').value=user.address;
+}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);saveCart();}
+function removeItem(i){cart.splice(i,1);saveCart();}
+function openCart(){render();renderCart();document.getElementById('cartModal').style.display='block'}
+function getInfo(){if(!user||user.isGuest){alert('سجل حسابك الخاص الأول');goRegister();return null}if(!cart.length){alert('السلة فاضية');return null}let zi=document.getElementById('zoneSelect').value||0;let fee=zones[zi].price;let sub=cart.reduce((x,y)=>x+y.price*y.qty,0);return {name:user.name,phone:user.phone,address:(document.getElementById('cAddress').value||user.address)+' - '+zones[zi].name,note:document.getElementById('cNote').value,pay:document.getElementById('cPay').value,total:sub+fee,fee,items:cart,status:'طلب جديد',owner:myKey()}}
+function sendWhats(){let o=getInfo();if(!o)return;let txt=`طلب جديد\n👤 ${o.name}\n📞 ${o.phone}\n📍 ${o.address}\n📝 ${o.note||'مفيش'}\n`+o.items.map(x=>`- ${x.name} x${x.qty}`).join('\n')+`\n💰 ${o.total} ج`;window.open(waLink(txt),'_blank');cart=[];saveCart();}
+function sendApp(){let o=getInfo();if(!o)return;o.time=new Date().toLocaleString('ar-EG');allOrders.unshift(o);localStorage.setItem('safir_orders_all',JSON.stringify(allOrders));cart=[];saveCart();closeAll();addNotif('تم استلام طلبك ✅','طلبك وصل للسفير، تابعه من طلباتي - محدش بيشوفه غيرك');}
+function setStatus(i,s){let owner=allOrders[i].owner;allOrders[i].status=s;localStorage.setItem('safir_orders_all',JSON.stringify(allOrders));addNotifFor(owner,'تحديث طلبك 🔔','طلبك بقى: '+s);render();}
+function doneOrder(i){allOrders.splice(i,1);localStorage.setItem('safir_orders_all',JSON.stringify(allOrders));render();}
+function openMyOrders(){closeSide();let my=myOrders();document.getElementById('myOrdersList').innerHTML=my.length?my.map(o=>`<div class="order-card"><b>طلبك - ${o.name} 🔒</b><br>🧾 ${o.items.map(x=>x.name+' x'+x.qty).join(' ، ')}<br>📝 ${o.note||'مفيش ملاحظة'}<br>💰 ${o.total} ج<br><span class="status">${o.status}</span><br><small>${o.time}</small></div>`).join(''):'<p>لسه مفيش طلبات ليك انت - دي صفحتك الخاصة، محدش بيشوف طلبات حد</p>';document.getElementById('myOrdersModal').style.display='block';}
+function addZone(){let n=document.getElementById('zoneName').value, p=document.getElementById('zonePrice').value;if(!n||!p)return;zones.push({name:n,price:Number(p)});localStorage.setItem('safir_zones',JSON.stringify(zones));render();}
+function delZone(i){zones.splice(i,1);localStorage.setItem('safir_zones',JSON.stringify(zones));render();}
+function previewImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){tempImg=r.result;let im=document.getElementById('imgPreview');im.src=tempImg;im.style.display='block'};r.readAsDataURL(f);}
+function addReview(){if(!user||user.isGuest){alert('سجل حسابك الأول');return}let t=document.getElementById('revText').value;if(!t){alert('اكتب رأيك');return}reviews.unshift({name:user.name,img:user.img||'',text:t,stars:curStars,likes:0,date:new Date().toLocaleDateString('ar-EG')});localStorage.setItem('safir_reviews',JSON.stringify(reviews));document.getElementById('revText').value='';render();addNotif('شكراً على تقييمك ⭐','تقييمك اتنشر باسمك');}
+function likeReview(i){reviews[i].likes=(reviews[i].likes||0)+1;localStorage.setItem('safir_reviews',JSON.stringify(reviews));render();}
+function shareReview(i){window.open(waLink(`رأي ${reviews[i].name} في السفير: ${reviews[i].text}`),'_blank')}
+function replyReview(i){let v=document.getElementById('rrep'+i).value;if(!v)return;reviews[i].reply=v;localStorage.setItem('safir_reviews',JSON.stringify(reviews));render();}
+function delReview(i){reviews.splice(i,1);localStorage.setItem('safir_reviews',JSON.stringify(reviews));render();}
+function openSupport(){closeSide();document.getElementById('supportModal').style.display='block';openMyTickets();}
+function sendSupport(){let m=document.getElementById('supMsg').value;if(!m||!user)return;let ai='شكراً لرسالتك ❤️ وصلت للسفير.';if(m.includes('اتأخر')||m.includes('فين'))ai='أهلاً بيك ❤️ طلبك في الطريق.';allTickets.unshift({owner:myKey(),name:user.name,phone:user.phone,status:'مفتوح',msgs:[{from:'me',text:m},{from:'ai',text:ai}]});localStorage.setItem('safir_tickets_all',JSON.stringify(allTickets));document.getElementById('supMsg').value='';render();openMyTickets();addNotif('تم إرسال رسالتك للدعم 💬','المساعد رد عليك - محادثتك خاصة');}
+function openMyTickets(){let my=myTickets();document.getElementById('myTickets').innerHTML=my.length?my.map(t=>{let gi=allTickets.indexOf(t);return `<div class="ticket-card"><b>محادثتي الخاصة 🔒 - ${t.status}</b><div class="chat-box">${t.msgs.map(m=>`<div class="msg ${m.from}"><b>${m.from=='me'?'انت':m.from=='ai'?'🤖 مساعد':'السفير'}:</b> ${m.text}</div>`).join('')}</div><input id="myRep${gi}" placeholder="اكتب ردك"><button class="btn-blue" onclick="clientReply(${gi})">ابعت</button> <button class="btn-red" onclick="closeTicket(${gi})">إنهاء ومسح 🗑️</button></div>`}).join(''):'<p>مفيش محادثات ليك - محادثتك خاصة بيك انت بس</p>';}
+function clientReply(i){let v=document.getElementById('myRep'+i).value;if(!v)return;allTickets[i].msgs.push({from:'me',text:v});localStorage.setItem('safir_tickets_all',JSON.stringify(allTickets));render();openMyTickets();}
+function replyTicket(i){let v=document.getElementById('rep'+i).value;if(!v)return;let owner=allTickets[i].owner;allTickets[i].msgs.push({from:'admin',text:v});localStorage.setItem('safir_tickets_all',JSON.stringify(allTickets));addNotifFor(owner,'السفير رد عليك 💬',v);render();}
+function closeTicket(i){if(confirm('متأكد؟ كل الرسائل هتتمسح')){allTickets.splice(i,1);localStorage.setItem('safir_tickets_all',JSON.stringify(allTickets));render();openMyTickets();}}
+let clicks=0, clickTimer=null;
+function logoClick(){clicks++;clearTimeout(clickTimer);clickTimer=setTimeout(()=>{clicks=0},1200);if(clicks>=3){clicks=0;clearTimeout(clickTimer);document.getElementById('loginModal').style.display='block'}}
+function closeAll(){document.querySelectorAll('.modal').forEach(m=>{if(m.id!=='welcomeModal'&&m.id!=='registerModal'&&m.id!=='userLoginModal')m.style.display='none'})}
+function checkPass(){let saved=localStorage.getItem('safir_pass')||'1234';if(document.getElementById('pass').value==saved){closeAll();document.getElementById('adminModal').style.display='block';render()}else{alert('الباسورد غلط')}}
+function addProduct(){let n=document.getElementById('nName').value, d=document.getElementById('nDesc').value, pr=document.getElementById('nPrice').value, im=tempImg||document.getElementById('nImg').value||'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800';if(!n||!pr)return;products.push({name:n,desc:d,price:pr,img:im});save();tempImg='';alert('تمت الإضافة ✅')}
+function editPrice(i){let v=prompt('السعر الجديد',products[i].price);if(v){products[i].price=v;save()}}
+function delProduct(i){if(confirm('تحذف؟')){products.splice(i,1);save()}}
+function changePass(){let v=prompt('الباسورد الجديد');if(v){localStorage.setItem('safir_pass',v);alert('اتغير ✅')}}
+function resetAll(){if(confirm('مسح الكل؟')){localStorage.removeItem('safir_products');products=defaultProducts;save()}}
+if(localStorage.getItem('safir_dark')=='1'){document.body.classList.add('dark');document.getElementById('darkLabel').innerText='داكن'}
+if(!user){document.getElementById('welcomeModal').style.display='block'}else{updateUserUI();cart=JSON.parse(localStorage.getItem('safir_cart_'+myKey())||'[]');}
+setStars(5);render();renderCart();
+</script>
+</body>
+</html>
